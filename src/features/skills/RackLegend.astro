@@ -1,0 +1,22 @@
+---
+import BandLogo from '@/components/BandLogo.astro';
+import RackMeter from './RackMeter.astro';
+
+type Props = {
+  title: string;
+  model: string;
+};
+
+const { title, model } = Astro.props;
+---
+
+<header class="legend">
+  <h3 class="title">{title}</h3>
+  <p class="model">{model}</p>
+  <RackMeter />
+  <BandLogo class="brand" data-badge />
+</header>
+
+<style lang="scss">
+  @use './RackLegend.styles' as *;
+</style>

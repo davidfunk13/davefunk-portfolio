@@ -1,0 +1,17 @@
+---
+import RackControl from './RackControl.astro';
+
+type Props = {
+  label: string;
+};
+
+const { label } = Astro.props;
+---
+
+<RackControl label={label}>
+  <span class="rocker" aria-hidden="true"></span>
+</RackControl>
+
+<style lang="scss">
+  @use './RackSwitch.styles' as *;
+</style>

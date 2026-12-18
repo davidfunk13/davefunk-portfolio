@@ -1,0 +1,50 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+
+.channels {
+  display: flex;
+
+  @include below('phone') {
+    flex-grow: 1;
+    justify-content: space-around;
+  }
+}
+
+.channel {
+  @include button-reset;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 4px 8px;
+
+  @include below('phone') {
+    padding: 4px 3px;
+  }
+
+  &[aria-checked='true'] .label {
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+.label {
+  @include panel-label;
+}
+
+.lamp {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b6259, #26211d 65%);
+  box-shadow: 0 0 0 2.5px var(--panel-bezel);
+  transition: box-shadow 0.25s;
+
+  :global(guitar-amp:not([data-mode='off'])) [aria-checked='true'] & {
+    background: radial-gradient(circle at 38% 32%, #fff6e2, rgb(var(--amp-heat)) 55%, #8a3c08);
+    box-shadow:
+      0 0 0 2.5px var(--panel-bezel),
+      0 0 13px 3px rgb(var(--amp-heat) / 0.75);
+  }
+}

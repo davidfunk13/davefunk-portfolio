@@ -1,0 +1,98 @@
+@use 'mixins' as *;
+@use 'rack-config';
+@use './rack' as *;
+
+$wood: url('./wood.svg'), linear-gradient(90deg, #4b3626, #6a4d36 30%, #5a412d 62%, #3d2b1e);
+$rail-hole: radial-gradient(circle, #000 0 2.6px, transparent 3.2px);
+$rail-hole-pitch: 14px;
+$panel-drop: 0 3px 5px rgb(0 0 0 / 0.75);
+
+.rack {
+  --side: 20px;
+  --ear: 24px;
+  --panel-drop: #{$panel-drop};
+
+  @each $name, $color in rack-config.$colors {
+    --#{$name}: #{$color};
+  }
+
+  display: block;
+  filter: drop-shadow(0 26px 22px rgb(0 0 0 / 0.8));
+
+  @include below('phone') {
+    --side: 10px;
+    --ear: 15px;
+  }
+}
+
+.top {
+  height: 20px;
+  margin-inline: -8px;
+  border-radius: 3px 3px 1px 1px;
+  background: $wood;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    inset 0 -5px 6px -2px rgb(0 0 0 / 0.65);
+
+  @include below('phone') {
+    height: 14px;
+    margin-inline: -4px;
+  }
+}
+
+.carcass {
+  position: relative;
+  overflow: hidden;
+  padding: 12px var(--side) 14px;
+  background: $wood;
+  box-shadow:
+    inset var(--side) 0 0 -1px rgb(255 255 255 / 0.04),
+    inset 0 10px 10px -6px #000;
+}
+
+.bay {
+  --hole-inset: calc((var(--ear) - #{$rail-hole-pitch}) / 2);
+
+  display: grid;
+  gap: 3px;
+  padding: 4px 0;
+  background:
+    $rail-hole var(--hole-inset) 0 / #{$rail-hole-pitch} #{$rail-hole-pitch} repeat-y,
+    $rail-hole calc(100% - var(--hole-inset)) 0 / #{$rail-hole-pitch} #{$rail-hole-pitch} repeat-y,
+    linear-gradient(90deg, $steel 0 var(--ear), $void 0 calc(100% - var(--ear)), $steel 0);
+  box-shadow:
+    inset 0 0 0 1px #000,
+    0 0 0 1px rgb(0 0 0 / 0.8),
+    0 0 12px 2px rgb(0 0 0 / 0.7);
+}
+
+.sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vent {
+  height: 30px;
+  padding: 6px 40px;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle, #000 0 2.3px, transparent 2.8px) 0 0 / 9px 9px,
+    linear-gradient(#232325, #111112);
+  background-clip: content-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    var(--panel-drop);
+}
+
+.plinth {
+  height: 14px;
+  border-radius: 1px 1px 3px 3px;
+  background: $wood;
+  box-shadow:
+    inset 0 6px 6px -3px rgb(0 0 0 / 0.7),
+    inset 0 -1px 0 rgb(0 0 0 / 0.6);
+}

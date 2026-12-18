@@ -1,0 +1,16 @@
+strum-guitar {
+  display: block;
+  border-radius: 0.5rem;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+strum-guitar:focus-visible {
+  outline-offset: -2px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

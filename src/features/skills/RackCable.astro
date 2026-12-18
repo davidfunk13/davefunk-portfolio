@@ -1,0 +1,21 @@
+---
+const strands = ['shadow', 'jacket', 'shine'] as const;
+---
+
+<div class="cable" aria-hidden="true" data-cable>
+  <svg class="drawing">
+    {strands.map((strand) => (
+      <path class={strand} data-strand />
+    ))}
+    <g data-plug>
+      <path class="boot" d="M-30 0H-13"></path>
+      <path class="sleeve" d="M-15 0H-2"></path>
+      <path class="tip" d="M-2 0H9"></path>
+    </g>
+  </svg>
+  <span class="grip" data-grip></span>
+</div>
+
+<style lang="scss">
+  @use './RackCable.styles' as *;
+</style>

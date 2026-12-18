@@ -1,0 +1,55 @@
+---
+import { languages, skillGroups, type SkillGroup } from '@/data/skills';
+import RackCable from './RackCable.astro';
+import RackChannel from './RackChannel.astro';
+import RackDisplay from './RackDisplay.astro';
+import RackKnob from './RackKnob.astro';
+import RackSwitch from './RackSwitch.astro';
+import RackUnit from './RackUnit.astro';
+import { finishByEffect } from './rack.config';
+
+const SWITCHED: SkillGroup['effect'] = 'Reverb';
+const GUITAR_INPUT: SkillGroup['effect'] = 'Distortion';
+---
+
+<rack-rig class="rack">
+  <div class="top" aria-hidden="true"></div>
+  <div class="carcass">
+    <div class="bay">
+      <RackUnit title="Languages" model="MIDI preamp" finish="gold">
+        <RackDisplay slot="display" count={languages.length} />
+        {languages.map((language) => (
+          <RackChannel {...language} />
+        ))}
+      </RackUnit>
+      {skillGroups.map(({ title, effect, skills }) => (
+        <RackUnit
+          title={title}
+          model={effect}
+          finish={finishByEffect[effect]}
+          hasInput={effect === GUITAR_INPUT}
+        >
+          {skills.map((skill, position) =>
+            effect === SWITCHED ? (
+              <RackSwitch label={skill} />
+            ) : (
+              <RackKnob label={skill} position={position} />
+            ),
+          )}
+        </RackUnit>
+      ))}
+      <div class="vent" aria-hidden="true"></div>
+    </div>
+    <RackCable />
+    <canvas class="sparks" data-sparks aria-hidden="true"></canvas>
+  </div>
+  <div class="plinth" aria-hidden="true"></div>
+</rack-rig>
+
+<script>
+  import './scripts/rack-rig';
+</script>
+
+<style lang="scss">
+  @use './Rack.styles' as *;
+</style>

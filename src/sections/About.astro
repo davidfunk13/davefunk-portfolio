@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import photo from '@/assets/dave-playing.png';
+import Section from '@/components/Section.astro';
+import { layout, photoWidths } from '@/config/design';
+import { site } from '@/config/site';
+import { jobs } from '@/data/jobs';
+
+type Fact = {
+  label: string;
+  value: string;
+};
+
+const [lastJob] = jobs;
+if (!lastJob) throw new Error('About needs at least one job to show the last role');
+
+const facts: readonly Fact[] = [
+  { label: 'Based in', value: site.location },
+  { label: 'Experience', value: site.experience },
+  { label: 'Last role', value: `${lastJob.title}, ${lastJob.company}` },
+  { label: 'Education', value: site.education.software },
+  { label: 'Also', value: site.education.music },
+];
+
+const { breakpoints, pageGutter } = layout;
+const SHARP_SCREEN_SCALE = 2;
+const widestViewportFilledByPhoto = photoWidths.phone + 2 * pageGutter;
+
+const photoFileWidths = [
+  photoWidths.tablet,
+  photoWidths.desktop,
+  photoWidths.phone,
+  photoWidths.tablet * SHARP_SCREEN_SCALE,
+  photoWidths.desktop * SHARP_SCREEN_SCALE,
+];
+
+const photoSizes = [
+  `(max-width: ${widestViewportFilledByPhoto}px) calc(100vw - ${2 * pageGutter}px)`,
+  `(max-width: ${breakpoints.phone}px) ${photoWidths.phone}px`,
+  `(max-width: ${breakpoints.tablet}px) ${photoWidths.tablet}px`,
+  `${photoWidths.desktop}px`,
+].join(', ');
+---
+
+<Section id="about">
+  <div class="layout">
+    <Image
+      class="photo"
+      src={photo}
+      alt="Dave playing a white electric guitar at his desk, printed in halftone dots like a gig flyer."
+      widths={photoFileWidths}
+      format="avif"
+      sizes={photoSizes}
+    />
+    <div class="story">
+      <p>
+        I’m a full-stack engineer who likes owning a product end to end. I’ve spent most of the last
+        six years at {lastJob.company}, building a property management platform from scratch for a
+        national self-storage operator with about 90 facilities.
+      </p>
+      <p>
+        I started there as a junior and left as {lastJob.title}. Along the way I worked on
+        everything from payments and gate access to deployments and the production database.
+      </p>
+      <p>I also play guitar. I have a degree in it from Berklee College of Music.</p>
+    </div>
+    <dl class="facts">
+      {facts.map(({ label, value }) => (
+        <div>
+          <dt class="label">{label}</dt>
+          <dd class="value">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Section>
+
+<style lang="scss">
+  @use './About.styles' as *;
+</style>

@@ -1,0 +1,44 @@
+---
+import { FRETBOARD_END_Y, FRET_COUNT, INLAY_FRETS, NUT_Y, fretY } from './guitar.config';
+
+const progress = (y: number) => (y - NUT_Y) / (FRETBOARD_END_Y - NUT_Y);
+const leftEdge = (y: number) => 527 - 20 * progress(y);
+const rightEdge = (y: number) => 661 + 25 * progress(y);
+
+const board = `M${leftEdge(NUT_Y)} ${NUT_Y}H${rightEdge(NUT_Y)}L${rightEdge(FRETBOARD_END_Y)} ${FRETBOARD_END_Y}H${leftEdge(FRETBOARD_END_Y)}Z`;
+const frets = Array.from({ length: FRET_COUNT }, (_, index) => fretY(index + 1));
+
+const SPEAR = 'M11 0C18 -3 21 -5 25 -13C29 -6 38 -3 54 0C38 3 29 6 25 13C21 5 18 3 11 0Z';
+const SPEAR_LENGTH = 54;
+const SMALLEST_UPRIGHT_SPEAR_SCALE = 0.45;
+
+const crossInlays = INLAY_FRETS.map((fret) => {
+  const top = fretY(fret - 1);
+  const bottom = fretY(fret);
+  const y = (top + bottom) / 2;
+  const upright = Math.min(0.85, ((bottom - top) * 0.4) / SPEAR_LENGTH);
+  return {
+    center: `translate(${(leftEdge(y) + rightEdge(y)) / 2} ${y})`,
+    spears: [
+      'scale(1)',
+      'scale(-1 1)',
+      ...(upright >= SMALLEST_UPRIGHT_SPEAR_SCALE
+        ? [`rotate(90) scale(${upright})`, `rotate(-90) scale(${upright})`]
+        : []),
+    ],
+  };
+});
+---
+
+<path d={board} fill="url(#guitar-rosewood)" stroke="#0d0b0a" stroke-width="5"></path>
+{frets.map((y) => (
+  <path d={`M${leftEdge(y)} ${y}H${rightEdge(y)}`} stroke="#b3ada0" stroke-width="4" />
+))}
+{crossInlays.map(({ center, spears }) => (
+  <g transform={center} fill="url(#guitar-abalone)" stroke="#dfe8e0" stroke-width="1.5">
+    <circle r="6" />
+    {spears.map((transform) => (
+      <path d={SPEAR} transform={transform} />
+    ))}
+  </g>
+))}

@@ -1,0 +1,44 @@
+---
+import { knobSweep } from '@/config/design';
+import { KNOB_MAX, initialLevels, type KnobId } from './amp.config';
+
+type Props = {
+  id: KnobId;
+  label: string;
+};
+
+const { id, label } = Astro.props;
+
+const { minAngle, degrees } = knobSweep;
+const ticks = Array.from({ length: KNOB_MAX + 1 }, (_, step) => ({
+  angle: minAngle + (step / KNOB_MAX) * degrees,
+  length: step % 5 === 0 ? 8 : 4,
+}));
+---
+
+<div class="control">
+  <span class="label" aria-hidden="true">
+    {label}
+  </span>
+  <div
+    class="knob"
+    role="slider"
+    tabindex="0"
+    aria-label={label}
+    aria-valuemin="0"
+    aria-valuemax={KNOB_MAX}
+    aria-valuenow={initialLevels[id]}
+    data-amp-knob={id}
+  >
+    <svg class="scale" viewBox="-50 -50 100 100" aria-hidden="true">
+      {ticks.map(({ angle, length }) => (
+        <line y1="-40" y2={-40 - length} transform={`rotate(${angle})`} />
+      ))}
+    </svg>
+    <span class="cap"></span>
+  </div>
+</div>
+
+<style lang="scss">
+  @use './Knob.styles' as *;
+</style>

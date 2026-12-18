@@ -1,0 +1,51 @@
+---
+import BandLogo from '@/components/BandLogo.astro';
+import { shirt } from '@/config/design';
+import { careerSpan, jobs, jobYears } from '@/data/jobs';
+---
+
+<div class="shirt">
+  <svg
+    class="fabric"
+    viewBox={`0 0 ${shirt.viewBox.width} ${shirt.viewBox.height}`}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="shirt-cloth" x1="0" x2="1">
+        <stop offset="0" stop-color="#1b1a1a"></stop>
+        <stop offset="0.5" stop-color="#262524"></stop>
+        <stop offset="1" stop-color="#181717"></stop>
+      </linearGradient>
+    </defs>
+    <path
+      class="cloth"
+      fill="url(#shirt-cloth)"
+      d="M142 14C122 22 96 28 78 40C50 60 24 104 6 140C20 158 42 170 64 176C74 162 82 150 90 142C94 230 92 330 86 424C160 436 240 436 314 424C308 330 306 230 310 142C318 150 326 162 336 176C358 170 380 158 394 140C376 104 350 60 322 40C304 28 278 22 258 14C240 42 160 42 142 14Z"
+    ></path>
+    <path class="seam" d="M142 14C160 42 240 42 258 14M136 17C156 52 244 52 264 17"></path>
+    <path class="seam" d="M78 40C90 74 94 108 90 142M322 40C310 74 306 108 310 142"></path>
+    <path
+      class="seam"
+      d="M13 131C28 148 48 160 70 167M387 131C372 148 352 160 330 167M87 412C160 424 240 424 313 412"
+    ></path>
+  </svg>
+  <div class="print">
+    <BandLogo class="shirt-logo" />
+    <p class="tour">The Full Stack Tour</p>
+    <p class="years">{careerSpan(jobs)}</p>
+    <ul class="dates">
+      {jobs.map((job) => (
+        <li>
+          <a class="date" href={`#${job.id}`}>
+            <span class="when">{jobYears(job)}</span>
+            <span>{job.company}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style lang="scss">
+  @use './TourShirt.styles' as *;
+</style>

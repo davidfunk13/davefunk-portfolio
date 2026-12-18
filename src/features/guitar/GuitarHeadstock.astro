@@ -1,0 +1,44 @@
+---
+import { palette } from '@/config/design';
+import BandLogo from '@/components/BandLogo.astro';
+import { logoSize } from '@/config/logo';
+import BoundPanel from './BoundPanel.astro';
+import TunerButton from './TunerButton.astro';
+import TunerPost from './TunerPost.astro';
+import { NUT_Y, STRING_SHADE_COLOR, stringsLowToHigh } from './guitar.config';
+
+const OUTLINE =
+  'M528 590C527 548 516 526 490 499C478 487 462 478 461 463C462 448 476 420 485 388C498 344 510 290 513 200L511 126Q511 113 523 112C562 108 582 84 603 68C618 58 636 54 652 51Q661 50 662 60C664 130 664 190 677 280C684 330 696 372 712 412C718 428 725 446 725 460C724 474 704 480 689 496C670 516 660 548 660 590Z';
+
+const tunerButtons = [
+  { side: 'left', x: 493, y: 214 },
+  { side: 'left', x: 484, y: 314 },
+  { side: 'left', x: 467, y: 412 },
+  { side: 'right', x: 687, y: 203 },
+  { side: 'right', x: 702, y: 306 },
+  { side: 'right', x: 727, y: 404 },
+] as const;
+const logo = { x: 533, y: 116, width: 112 };
+---
+
+{tunerButtons.map((button) => (
+  <TunerButton {...button} />
+))}
+<BoundPanel id="guitar-headstock" outline={OUTLINE} bindingWidth={8} />
+<BandLogo
+  x={logo.x}
+  y={logo.y}
+  width={logo.width}
+  height={(logo.width * logoSize.height) / logoSize.width}
+  color={palette.panelEdge}
+/>
+<path
+  d="M562 570C560 520 572 470 594 444C616 470 628 520 626 570Z"
+  fill="url(#guitar-black)"
+></path>
+{stringsLowToHigh.map(({ nutX, tunerPost: [x, y], gauge }) => (
+  <>
+    <TunerPost x={x} y={y} />
+    <path d={`M${x} ${y}L${nutX} ${NUT_Y}`} stroke={STRING_SHADE_COLOR} stroke-width={gauge} />
+  </>
+))}

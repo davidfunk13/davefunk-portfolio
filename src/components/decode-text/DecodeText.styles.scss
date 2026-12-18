@@ -1,0 +1,64 @@
+@use 'mixins' as *;
+
+.decode-visual {
+  user-select: none;
+}
+
+.decode-cell {
+  position: relative;
+  text-shadow: 0.06em 0.06em 0 var(--color-distortion);
+
+  &[data-noise] {
+    color: transparent;
+    text-shadow: none;
+
+    @include print {
+      color: inherit;
+    }
+  }
+
+  &[data-noise]::after {
+    position: absolute;
+    inset: 4% -3%;
+    display: grid;
+    place-items: center;
+    color: var(--color-distortion);
+    content: attr(data-noise);
+    font: 800 0.92em/1 var(--font-mono);
+    rotate: var(--tilt);
+    text-shadow:
+      0.05em 0 0 var(--color-noise-dark),
+      -0.04em 0.05em 0 #000;
+    translate: 0 var(--shift);
+
+    @include print {
+      content: none;
+    }
+  }
+
+  &[data-noise][data-inverted]::after {
+    background: var(--color-distortion);
+    clip-path: polygon(
+      0 8%,
+      14% 0,
+      31% 6%,
+      52% 1%,
+      68% 9%,
+      100% 3%,
+      94% 27%,
+      100% 41%,
+      91% 63%,
+      100% 94%,
+      77% 100%,
+      60% 92%,
+      41% 100%,
+      22% 91%,
+      3% 97%,
+      8% 70%,
+      0 52%,
+      7% 31%
+    );
+    color: var(--color-bg);
+    text-shadow: 0.07em 0.04em 0 rgb(0 0 0 / 0.35);
+  }
+}

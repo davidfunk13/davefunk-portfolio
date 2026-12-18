@@ -1,0 +1,21 @@
+@use 'sass:list';
+@use 'mixins' as *;
+
+$separator: ' · ';
+
+.dot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include meta-text;
+}
+
+.item {
+  display: inline;
+
+  & + &::before {
+    content: $separator;
+    content: list.slash($separator, '');
+  }
+}

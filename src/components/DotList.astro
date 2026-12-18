@@ -1,0 +1,17 @@
+---
+type Props = {
+  items: readonly string[];
+};
+
+const { items } = Astro.props;
+---
+
+<ul class="dot-list" role="list">
+  {items.map((item) => (
+    <li class="item">{item}</li>
+  ))}
+</ul>
+
+<style lang="scss">
+  @use './DotList.styles' as *;
+</style>

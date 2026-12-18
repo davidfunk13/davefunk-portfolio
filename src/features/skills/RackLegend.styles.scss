@@ -1,0 +1,59 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+@use './rack' as *;
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--print) 32%, transparent);
+
+  @include below('phone') {
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+}
+
+.title,
+.model {
+  margin: 0;
+}
+
+.title {
+  color: var(--accent, var(--print));
+
+  @include panel-label(0.875rem);
+
+  white-space: normal;
+
+  @include below('phone') {
+    flex-basis: 100%;
+  }
+}
+
+.model {
+  opacity: 0.85;
+
+  @include panel-label(0.6875rem);
+
+  white-space: normal;
+}
+
+.brand {
+  flex: none;
+  width: 62px;
+  height: 24px;
+  margin-block: -6px -4px;
+  color: var(--print);
+  transition: filter 0.3s;
+
+  @include when-surging {
+    filter: drop-shadow(0 0 5px var(--surge));
+  }
+
+  @include below('phone') {
+    width: 50px;
+  }
+}

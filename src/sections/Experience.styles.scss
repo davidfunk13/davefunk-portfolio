@@ -1,0 +1,31 @@
+@use 'mixins' as *;
+
+$gap-around-stuck-shirt: 24px;
+$tallest-shirt: $shirt-widest-column * $shirt-height-per-width;
+$viewport-that-fits-stuck-shirt: $header-height + 2 * $gap-around-stuck-shirt + $tallest-shirt;
+
+.layout {
+  display: grid;
+  grid-template-columns: $shirt-widest-column minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+
+  @include below('laptop') {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+
+  @include below('tablet') {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shirt {
+  @include taller-than($viewport-that-fits-stuck-shirt) {
+    position: sticky;
+    top: calc(var(--header-height) + #{$gap-around-stuck-shirt});
+  }
+
+  @include below('tablet') {
+    position: static;
+  }
+}

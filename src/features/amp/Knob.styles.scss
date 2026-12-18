@@ -1,0 +1,60 @@
+@use 'amp-config';
+@use 'design';
+@use 'gear' as *;
+
+.control {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding-top: 4px;
+}
+
+.label {
+  @include panel-label;
+}
+
+.knob {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  cursor: ns-resize;
+  touch-action: none;
+
+  @each $id, $level in amp-config.$initial-levels {
+    &[data-amp-knob='#{$id}'] {
+      --knob-value: #{$level};
+    }
+  }
+}
+
+.scale {
+  position: absolute;
+  inset: 0;
+  stroke: #24211d;
+  stroke-width: 1.8;
+}
+
+.cap {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #3d3a36 0 37%, #131211 40% 47%, transparent 48%),
+    repeating-conic-gradient(#0f0e0e 0 8deg, #37332f 8deg 16deg);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 7px rgb(0 0 0 / 0.5);
+  rotate: calc(#{design.$knob-sweep-start} + var(--knob-value) * #{amp-config.$knob-step});
+
+  &::after {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    width: 3px;
+    height: 40%;
+    border-radius: 2px;
+    background: var(--color-lit);
+    content: '';
+    translate: -50% 0;
+  }
+}

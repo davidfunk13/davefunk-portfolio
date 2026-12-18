@@ -1,0 +1,30 @@
+---
+import SectionHeader from '@/components/SectionHeader.astro';
+import { sections, type SectionId } from '@/config/sections';
+import { twoDigits } from '@/lib/number';
+
+type Props = {
+  id: SectionId;
+};
+
+const { id } = Astro.props;
+const section = sections.find((candidate) => candidate.id === id);
+if (!section) throw new Error(`Section "${id}" is missing from src/config/sections.ts`);
+
+const number = twoDigits(sections.indexOf(section) + 1);
+const headingId = `${id}-heading`;
+---
+
+<section class="section" id={id} aria-labelledby={headingId}>
+  <SectionHeader
+    tag="h2"
+    headingId={headingId}
+    eyebrow={`${number} · ${section.eyebrow}`}
+    title={section.title}
+  />
+  <slot />
+</section>
+
+<style lang="scss">
+  @use './Section.styles' as *;
+</style>

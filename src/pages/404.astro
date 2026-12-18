@@ -1,0 +1,24 @@
+---
+import ButtonLink from '@/components/ButtonLink.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const heading = 'Wrong venue';
+const message = 'That page isn’t on the tour.';
+const headingId = 'not-found-heading';
+---
+
+<BaseLayout title={`${heading} · ${site.name}`} description={message} indexable={false}>
+  <section class="not-found" aria-labelledby={headingId}>
+    <SectionHeader tag="h1" headingId={headingId} eyebrow="404 · No show" title={heading} />
+    <p class="message">{message}</p>
+    <ButtonLink href="/" variant="primary">
+      Back to the stage
+    </ButtonLink>
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+  @use './404.styles' as *;
+</style>

@@ -1,0 +1,11 @@
+@use './rack' as *;
+
+.rocker {
+  margin-block: 6px;
+
+  @include rocker(22px, 30px);
+
+  @include when-lit {
+    @include rocker-lit;
+  }
+}

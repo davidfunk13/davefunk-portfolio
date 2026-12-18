@@ -1,0 +1,55 @@
+@use 'mixins' as *;
+
+.hero {
+  padding: clamp(1.25rem, 4vw, 3rem) var(--page-gutter) 5rem;
+  text-align: center;
+
+  @include below('phone') {
+    padding-inline: 0.75rem;
+  }
+}
+
+.name {
+  margin: 2.75rem 0 0;
+  font-size: clamp(2.75rem, 8vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.role {
+  margin: 0.75rem 0 0.5rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.625rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.meta {
+  margin: 0 0 1.125rem;
+  color: var(--color-muted);
+  font: 0.9375rem/1.5 var(--font-mono);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 1.625rem;
+  font-size: 0.9375rem;
+
+  &::before {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent);
+    content: '';
+  }
+}
+
+.links {
+  @include button-row;
+
+  flex-wrap: wrap;
+  justify-content: center;
+}

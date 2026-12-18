@@ -1,0 +1,28 @@
+---
+import type { SwitchName } from './amp.config';
+
+type Props = {
+  name: SwitchName;
+  label: string;
+  spokenName?: string;
+  on?: boolean;
+};
+
+const { name, label, spokenName = label, on = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class="toggle"
+  role="switch"
+  aria-checked={on ? 'true' : 'false'}
+  aria-label={spokenName}
+  data-amp-switch={name}
+>
+  <span class="label">{label}</span>
+  <span class="slot"></span>
+</button>
+
+<style lang="scss">
+  @use './ToggleSwitch.styles' as *;
+</style>

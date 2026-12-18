@@ -1,0 +1,21 @@
+---
+import Cabinet from '@/components/gear/Cabinet.astro';
+import AmpGrille from './AmpGrille.astro';
+import AmpPanel from './AmpPanel.astro';
+---
+
+<guitar-amp data-mode="off" role="group" aria-label="Interactive guitar amp">
+  <div class="handle" aria-hidden="true"></div>
+  <Cabinet>
+    <AmpGrille />
+    <AmpPanel />
+  </Cabinet>
+</guitar-amp>
+
+<script>
+  import './scripts/guitar-amp';
+</script>
+
+<style lang="scss">
+  @use './Amp.styles' as *;
+</style>

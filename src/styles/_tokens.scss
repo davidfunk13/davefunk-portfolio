@@ -1,0 +1,26 @@
+@use 'sass:map';
+@use 'mixins' as *;
+
+:root {
+  --color-bg: #{map.get($palette, 'background')};
+  --color-surface: #161617;
+  --color-line: #2c2b29;
+  --color-bone: #ece8dd;
+  --color-ink: #1b1916;
+  --color-muted: #a39e92;
+  --color-border: #5a564e;
+  --color-accent: #{map.get($palette, 'accent')};
+  --color-lamp: #f03a1d;
+  --color-distortion: #ff5cb8;
+  --color-noise-dark: #7d1650;
+  --color-bezel: #{map.get($palette, 'bezel')};
+  --color-steel: #{map.get($palette, 'steel')};
+  --color-lit: #{map.get($palette, 'lit')};
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --page-width: 1120px;
+  --page-gutter: #{$page-gutter};
+  --header-height: #{$header-height};
+}

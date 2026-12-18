@@ -1,0 +1,89 @@
+@use 'design';
+@use 'mixins' as *;
+@use 'rack-config';
+@use './rack' as *;
+
+$tick: 3deg;
+$chrome-light: #fbfaf6;
+
+.well {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 52%, #17171a 54% 66%, transparent 67%);
+
+  @each $position, $turn in rack-config.$resting-turns {
+    &[data-resting-turn='#{$position}'] {
+      --turn: #{$turn};
+    }
+  }
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from calc(#{design.$knob-sweep-start} - #{$tick * 0.5}),
+      color-mix(in srgb, var(--print) 85%, transparent) 0 $tick,
+      transparent $tick rack-config.$knob-tick-gap
+    );
+    content: '';
+    mask:
+      radial-gradient(circle, transparent 0 17.5px, #000 18px 20.5px, transparent 21px),
+      conic-gradient(
+        from calc(#{design.$knob-sweep-start} - #{$tick}),
+        #000 0 calc(#{design.$knob-sweep-degrees} + #{2 * $tick}),
+        transparent 0
+      );
+    mask-composite: intersect;
+  }
+}
+
+.knob {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 46% 30% at 40% 24%, rgb(255 255 255 / 0.55), transparent 70%) 50% / 76%
+      76% no-repeat,
+    radial-gradient(circle, var(--cap, #08080a) 0 53%, transparent 54%),
+    conic-gradient(
+      from 20deg,
+      $chrome-light,
+      $steel 12%,
+      #e9e6dd 25%,
+      #5f5c55 38%,
+      #f6f4ee 50%,
+      #6f6c64 63%,
+      #e3e0d6 76%,
+      #595650 88%,
+      $chrome-light
+    );
+  box-shadow:
+    $outline,
+    0 3px 4px rgb(0 0 0 / 0.75);
+  rotate: var(--turn);
+
+  @include motion-allowed {
+    transition: rotate 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  @include when-switched-off {
+    rotate: design.$knob-sweep-start;
+  }
+
+  &::after {
+    position: absolute;
+    top: 4px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 9px;
+    border-radius: 1px;
+    background: var(--pointer, #fff);
+    content: '';
+  }
+}

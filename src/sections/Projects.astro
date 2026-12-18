@@ -1,0 +1,23 @@
+---
+import Section from '@/components/Section.astro';
+import { projects } from '@/data/projects';
+import ProjectCard from '@/features/projects/ProjectCard.astro';
+---
+
+<Section id="projects">
+  <p class="intro">
+    For the last six years my work went into one company’s private codebase, so very little of it is
+    public. I’m building my own projects now, and they land here as they ship.
+  </p>
+  {projects.length > 0 && (
+    <div class="list">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  )}
+</Section>
+
+<style lang="scss">
+  @use './Projects.styles' as *;
+</style>

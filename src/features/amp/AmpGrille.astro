@@ -1,0 +1,28 @@
+---
+import BandLogo from '@/components/BandLogo.astro';
+import { site } from '@/config/site';
+
+const TUBE_COUNT = 4;
+---
+
+<div class="grille" data-amp-grille>
+  <div class="glow" aria-hidden="true">
+    {Array.from({ length: TUBE_COUNT }, () => (
+      <span class="tube" />
+    ))}
+  </div>
+  <div class="cloth" aria-hidden="true"></div>
+  <div class="logo">
+    <div class="halo">
+      <BandLogo class="logo-art" />
+    </div>
+    <div class="face" data-amp-logo>
+      <BandLogo class="logo-art" label={`${site.name} band logo`} />
+    </div>
+  </div>
+  <canvas class="lightning" aria-hidden="true"></canvas>
+</div>
+
+<style lang="scss">
+  @use './AmpGrille.styles' as *;
+</style>

@@ -1,0 +1,92 @@
+@use 'mixins' as *;
+@use './rack' as *;
+
+$resting-level: inset(0 50% 0 0);
+$segment-gap: 2px;
+
+.meter {
+  --segment: 7px;
+  --segments: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--segment) - #{$segment-gap}),
+    var(--plate) 0 var(--segment)
+  );
+
+  position: relative;
+  flex: none;
+  width: calc(var(--segment) * 10);
+  height: 6px;
+  margin-left: auto;
+  background: var(--segments), $recess;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background:
+      var(--segments),
+      linear-gradient(90deg, var(--led-green) 0 60%, var(--led-yellow) 60% 80%, var(--led-red) 80%);
+    clip-path: inset(0 100% 0 0);
+    content: '';
+  }
+
+  @include when-carrying-signal {
+    &::after {
+      clip-path: $resting-level;
+
+      @include motion-allowed {
+        animation: signal var(--signal-duration, 1.9s) steps(1) var(--signal-delay, 0s) infinite;
+      }
+    }
+
+    &[data-kick]::after {
+      @include motion-allowed {
+        animation: kick 0.4s ease-out;
+      }
+    }
+  }
+
+  @include below('phone') {
+    --segment: 5px;
+  }
+}
+
+@keyframes kick {
+  30% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes signal {
+  0% {
+    clip-path: inset(0 60% 0 0);
+  }
+
+  12% {
+    clip-path: inset(0 40% 0 0);
+  }
+
+  25% {
+    clip-path: $resting-level;
+  }
+
+  37% {
+    clip-path: inset(0 20% 0 0);
+  }
+
+  50% {
+    clip-path: inset(0 40% 0 0);
+  }
+
+  62% {
+    clip-path: inset(0 70% 0 0);
+  }
+
+  75% {
+    clip-path: inset(0 30% 0 0);
+  }
+
+  87% {
+    clip-path: $resting-level;
+  }
+}

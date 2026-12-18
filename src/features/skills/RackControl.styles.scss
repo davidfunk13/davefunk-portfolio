@@ -1,0 +1,89 @@
+@use 'sass:math';
+@use 'mixins' as *;
+@use './rack' as *;
+
+$most-controls: 12;
+$smallest-print: 0.6875rem;
+$labels-wrap-below: 455px;
+$most-per-row-below: (
+  545px: 8,
+  505px: 7,
+  $labels-wrap-below: 6,
+  415px: 5,
+  375px: 4,
+  330px: 3,
+);
+$narrowest: 330px;
+
+@mixin controls-narrower-than($width) {
+  @container #{$controls-container} (width < #{$width}) {
+    @content;
+  }
+}
+
+@mixin balanced-rows($most-per-row) {
+  @for $count from $most-per-row + 1 through $most-controls {
+    $rows: math.ceil(math.div($count, $most-per-row));
+    $widest-row: math.ceil(math.div($count, $rows));
+    $in-widest-rows: ($count - $rows * ($widest-row - 1)) * $widest-row;
+
+    @for $place from 1 through $count {
+      $across: $widest-row;
+
+      @if $place > $in-widest-rows {
+        $across: $widest-row - 1;
+      }
+
+      &:nth-child(#{$place}):nth-last-child(#{$count - $place + 1}) {
+        flex-basis: calc(100% / #{$across} - 1px);
+        min-width: 0;
+      }
+    }
+  }
+}
+
+.item {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 52px;
+
+  @each $width, $most-per-row in $most-per-row-below {
+    @include controls-narrower-than($width) {
+      @include balanced-rows($most-per-row);
+    }
+  }
+}
+
+.control {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-width: $tap-target;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+
+  @include button-reset;
+
+  padding-inline: 3px;
+
+  @include print-focus-ring;
+}
+
+.label {
+  font: 600 0.75rem/1.15 var(--font-mono);
+  white-space: nowrap;
+
+  @include controls-narrower-than($labels-wrap-below) {
+    white-space: normal;
+  }
+
+  @include controls-narrower-than($narrowest) {
+    font-size: $smallest-print;
+  }
+}
+
+.detail {
+  font: 500 0.75rem/1.1 var(--font-mono);
+}

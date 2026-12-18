@@ -1,0 +1,45 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+
+.toggle {
+  @include button-reset;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 2px;
+}
+
+.label {
+  @include panel-label;
+}
+
+.slot {
+  position: relative;
+  width: 22px;
+  height: 42px;
+  border-radius: 5px;
+  background: linear-gradient(#0b0a0a, #2b2926);
+  box-shadow:
+    0 0 0 2px var(--panel-bezel),
+    inset 0 2px 4px #000;
+
+  &::after {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 10px;
+    height: 20px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #8b867a, #f2ede0 45%, #6a655b);
+    box-shadow: 0 3px 3px rgb(0 0 0 / 0.65);
+    content: '';
+    transition: translate 0.09s;
+    translate: -50% 0;
+  }
+
+  [aria-checked='true'] &::after {
+    translate: -50% -12px;
+  }
+}

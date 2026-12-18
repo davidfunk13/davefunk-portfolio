@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { logoSize, logoSymbolId } from '@/config/logo';
+
+type Props = HTMLAttributes<'svg'> & {
+  label?: string;
+};
+
+const { label, ...attributes } = Astro.props;
+const accessibility = label
+  ? { role: 'img' as const, 'aria-label': label }
+  : { 'aria-hidden': true };
+---
+
+<svg viewBox={`0 0 ${logoSize.width} ${logoSize.height}`} {...attributes} {...accessibility}>
+  <use href={`#${logoSymbolId}`}></use>
+</svg>

@@ -1,0 +1,18 @@
+---
+import Section from '@/components/Section.astro';
+import Guitar from '@/features/guitar/Guitar.astro';
+import Rack from '@/features/skills/Rack.astro';
+---
+
+<Section id="skills">
+  <div class="rig">
+    <Rack />
+    <div class="guitar">
+      <Guitar />
+    </div>
+  </div>
+</Section>
+
+<style lang="scss">
+  @use './Skills.styles' as *;
+</style>

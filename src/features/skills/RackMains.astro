@@ -1,0 +1,21 @@
+---
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+---
+
+<div class="mains">
+  <span class="pilot" aria-hidden="true"></span>
+  <button class="power" type="button" role="switch" aria-checked="false" data-power>
+    <span class="visually-hidden">{title} unit power</span>
+  </button>
+  <span class="mains-label" aria-hidden="true">
+    Power
+  </span>
+</div>
+
+<style lang="scss">
+  @use './RackMains.styles' as *;
+</style>

@@ -1,0 +1,23 @@
+@use 'mixins' as *;
+
+.header {
+  margin-bottom: 2.25rem;
+  border-bottom: 2px solid var(--color-bone);
+}
+
+.eyebrow {
+  margin: 0;
+
+  @include meta-text;
+}
+
+.title {
+  overflow: hidden;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

@@ -1,0 +1,31 @@
+@use 'mixins' as *;
+
+.button {
+  padding: 0.75rem 1.25rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+
+  @include below('compact') {
+    padding-inline: 0.75rem;
+  }
+
+  @include hover {
+    border-color: var(--color-bone);
+  }
+
+  &--primary {
+    border-color: var(--color-bone);
+    background: var(--color-bone);
+    color: var(--color-ink);
+
+    @include hover {
+      background: #fff;
+    }
+  }
+}

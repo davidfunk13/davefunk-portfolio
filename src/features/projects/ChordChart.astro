@@ -1,0 +1,56 @@
+---
+import { HIGHEST_CHARTED_FRET, type Chord } from '@/data/projects';
+
+type Props = Chord;
+
+const { name, frets } = Astro.props;
+
+const GAP = { string: 12, fret: 16 };
+const ORIGIN = { x: 10, y: 24 };
+const BOTTOM_PADDING = 4;
+const MARKER_Y = 13;
+const MUTED_CROSS_REACH = 3;
+const OPEN_RING_RADIUS = 3.2;
+const FINGER_DOT_RADIUS = 4.8;
+const width = GAP.string * (frets.length - 1);
+const height = GAP.fret * HIGHEST_CHARTED_FRET;
+
+const columns = frets.map((fret, index) => ({ fret, x: ORIGIN.x + index * GAP.string }));
+const rows = Array.from(
+  { length: HIGHEST_CHARTED_FRET },
+  (_, index) => ORIGIN.y + (index + 1) * GAP.fret,
+);
+
+const crossSpan = MUTED_CROSS_REACH * 2;
+const mutedCross = (x: number): string =>
+  `M${x - MUTED_CROSS_REACH} ${MARKER_Y - MUTED_CROSS_REACH}l${crossSpan} ${crossSpan}m0 ${-crossSpan}l${-crossSpan} ${crossSpan}`;
+---
+
+<figure class="chord" aria-hidden="true">
+  <figcaption class="name">{name}</figcaption>
+  <svg viewBox={`0 0 ${width + ORIGIN.x * 2} ${height + ORIGIN.y + BOTTOM_PADDING}`}>
+    <line class="nut" x1={ORIGIN.x} x2={ORIGIN.x + width} y1={ORIGIN.y} y2={ORIGIN.y}></line>
+    {rows.map((y) => (
+      <line class="grid" x1={ORIGIN.x} x2={ORIGIN.x + width} y1={y} y2={y} />
+    ))}
+    {columns.map(({ fret, x }) => (
+      <>
+        <line class="grid" x1={x} x2={x} y1={ORIGIN.y} y2={ORIGIN.y + height} />
+        {fret === 'x' && <path class="mark" d={mutedCross(x)} />}
+        {fret === 0 && <circle class="mark" cx={x} cy={MARKER_Y} r={OPEN_RING_RADIUS} />}
+        {fret !== 'x' && fret > 0 && (
+          <circle
+            class="finger"
+            cx={x}
+            cy={ORIGIN.y + (fret - 0.5) * GAP.fret}
+            r={FINGER_DOT_RADIUS}
+          />
+        )}
+      </>
+    ))}
+  </svg>
+</figure>
+
+<style lang="scss">
+  @use './ChordChart.styles' as *;
+</style>

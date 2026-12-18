@@ -1,0 +1,102 @@
+@use 'mixins' as *;
+
+$tap-target: 44px;
+$recess: #0a0a0b;
+$void: #050505;
+$steel: #77746c;
+$rim-light: rgb(255 255 255 / 0.18);
+$outline: 0 0 0 1px #000;
+$lens-ring:
+  0 0 0 1.5px $void,
+  0 0 0 2.5px $rim-light;
+$switch-bezel:
+  0 0 0 3px $recess,
+  0 0 0 4px $rim-light;
+$unit: '[data-unit]';
+$controls-container: rack-controls;
+$powered: "#{$unit}:has([data-power][aria-checked='true'])";
+
+@mixin print-focus-ring {
+  &:focus-visible {
+    outline-color: var(--print);
+  }
+}
+
+@mixin tap-target {
+  display: grid;
+  place-items: center;
+  width: $tap-target;
+  height: $tap-target;
+
+  @include button-reset;
+  @include print-focus-ring;
+}
+
+@mixin when-powered {
+  :global(#{$powered}) & {
+    @content;
+  }
+}
+
+@mixin when-surging {
+  :global(#{$unit}[data-surge]) & {
+    @content;
+  }
+}
+
+@mixin when-carrying-signal {
+  :global(#{$powered}:not(:has([data-input][aria-checked='false']))) & {
+    @content;
+  }
+}
+
+@mixin when-lit {
+  :global(#{$powered} [data-control][aria-checked='true']) & {
+    @content;
+  }
+}
+
+@mixin when-switched-off {
+  :global([data-control][aria-checked='false']) & {
+    @content;
+  }
+}
+
+@mixin indicator($size: 7px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glow), black 78%);
+  box-shadow: $lens-ring;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+@mixin indicator-lit {
+  background: radial-gradient(circle at 40% 35%, #fff, var(--glow) 60%);
+  box-shadow:
+    $lens-ring,
+    0 0 9px 2px color-mix(in srgb, var(--glow) 75%, transparent);
+}
+
+@mixin rocker($width, $height) {
+  width: $width;
+  height: $height;
+  border-radius: 3px;
+  background: linear-gradient(#4a0f08 0 50%, #310a05 50%);
+  box-shadow:
+    $switch-bezel,
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+@mixin rocker-lit {
+  background: linear-gradient(#ff7a55 0 50%, #c22a10 50%);
+  box-shadow:
+    $switch-bezel,
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 13px 2px color-mix(in srgb, var(--led-red) 58%, transparent);
+}

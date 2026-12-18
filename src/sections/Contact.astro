@@ -1,0 +1,21 @@
+---
+import ProfileLinks from '@/components/ProfileLinks.astro';
+import Section from '@/components/Section.astro';
+import { site } from '@/config/site';
+---
+
+<Section id="contact">
+  <p class="intro">
+    I’m looking for my next software engineering role. The fastest way to reach me is email.
+  </p>
+  <a class="email" href={`mailto:${site.email}`}>
+    {site.email}
+  </a>
+  <div class="links">
+    <ProfileLinks />
+  </div>
+</Section>
+
+<style lang="scss">
+  @use './Contact.styles' as *;
+</style>

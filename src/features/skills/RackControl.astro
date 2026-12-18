@@ -1,0 +1,20 @@
+---
+type Props = {
+  label: string;
+  detail?: string;
+};
+
+const { label, detail } = Astro.props;
+---
+
+<li class="item">
+  <button class="control" type="button" role="switch" aria-checked="true" data-control>
+    <slot />
+    <span class="label">{label}</span>
+    {detail && <span class="detail">{detail}</span>}
+  </button>
+</li>
+
+<style lang="scss">
+  @use './RackControl.styles' as *;
+</style>

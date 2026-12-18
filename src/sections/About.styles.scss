@@ -1,0 +1,64 @@
+@use 'sass:map';
+@use 'design';
+@use 'mixins' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: map.get(design.$photo-widths, 'desktop') minmax(0, 1fr) 270px;
+  gap: 2rem;
+  align-items: start;
+
+  @include below('tablet') {
+    grid-template-columns: map.get(design.$photo-widths, 'tablet') minmax(0, 1fr);
+  }
+
+  @include below('phone') {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 4px 0 var(--color-distortion));
+  transition: filter 0.25s;
+
+  @include hover {
+    filter: drop-shadow(9px 7px 0 var(--color-distortion));
+  }
+
+  @include below('phone') {
+    max-width: map.get(design.$photo-widths, 'phone');
+    margin: 0 auto;
+  }
+}
+
+.story {
+  font-size: 1.125rem;
+
+  p {
+    margin: 0 0 1.125rem;
+  }
+}
+
+.facts {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 1.25rem;
+
+  @include card;
+
+  @include below('tablet') {
+    grid-column: 1 / -1;
+  }
+}
+
+.label {
+  @include meta-text;
+}
+
+.value {
+  margin: 0;
+  line-height: 1.45;
+}

@@ -1,0 +1,14 @@
+---
+import ButtonLink from '@/components/ButtonLink.astro';
+import { site } from '@/config/site';
+---
+
+<div class="profile-links">
+  <ButtonLink href={site.links.github}>GitHub</ButtonLink>
+  <ButtonLink href={site.links.linkedin}>LinkedIn</ButtonLink>
+  <ButtonLink href={site.links.resume}>Resume</ButtonLink>
+</div>
+
+<style lang="scss">
+  @use './ProfileLinks.styles' as *;
+</style>

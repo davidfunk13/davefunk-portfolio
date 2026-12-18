@@ -1,0 +1,23 @@
+@use './rack' as *;
+
+.display {
+  flex: none;
+  padding: 6px 8px 4px;
+  border-radius: 3px;
+  background: linear-gradient(#170505, #050101);
+  color: #40100a;
+  font: 700 1.375rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  box-shadow:
+    0 0 0 2px $recess,
+    0 0 0 3px rgb(255 255 255 / 0.25),
+    inset 0 2px 5px #000;
+  transition:
+    color 0.25s,
+    text-shadow 0.25s;
+
+  @include when-powered {
+    color: var(--led-red);
+    text-shadow: 0 0 9px color-mix(in srgb, var(--led-red) 80%, transparent);
+  }
+}

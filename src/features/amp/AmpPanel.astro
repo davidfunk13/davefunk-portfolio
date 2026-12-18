@@ -1,0 +1,24 @@
+---
+import ChannelSelector from './ChannelSelector.astro';
+import Knob from './Knob.astro';
+import ToggleSwitch from './ToggleSwitch.astro';
+import { knobs } from './amp.config';
+---
+
+<div class="panel">
+  <ChannelSelector />
+  <div class="power">
+    <ToggleSwitch name="standby" label="Standby" spokenName="Standby, on means ready to play" on />
+    <ToggleSwitch name="power" label="Power" />
+    <span class="jewel" aria-hidden="true"></span>
+  </div>
+  <div class="knobs">
+    {knobs.map((knob) => (
+      <Knob {...knob} />
+    ))}
+  </div>
+</div>
+
+<style lang="scss">
+  @use './AmpPanel.styles' as *;
+</style>

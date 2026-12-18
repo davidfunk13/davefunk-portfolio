@@ -1,0 +1,45 @@
+---
+import FloydRose from './FloydRose.astro';
+import GuitarBody from './GuitarBody.astro';
+import GuitarFinishes from './GuitarFinishes.astro';
+import GuitarHardware from './GuitarHardware.astro';
+import GuitarHeadstock from './GuitarHeadstock.astro';
+import GuitarNeck from './GuitarNeck.astro';
+import LockingNut from './LockingNut.astro';
+import { stringPath, stringsLowToHigh } from './guitar.config';
+---
+
+<strum-guitar
+  tabindex="0"
+  role="button"
+  aria-label="White Schecter Hellraiser C-1 guitar with abalone binding and a Floyd Rose tremolo. Strum it."
+>
+  <svg viewBox="-10 40 1050 3150" aria-hidden="true">
+    <GuitarFinishes />
+    <g data-guitar transform="rotate(4 604 1600)">
+      <GuitarBody />
+      <GuitarHeadstock />
+      <GuitarNeck />
+      <LockingNut />
+      <GuitarHardware />
+      <FloydRose />
+      {stringsLowToHigh.map((string) => (
+        <path
+          data-string
+          d={stringPath(string)}
+          fill="none"
+          stroke="url(#guitar-strings)"
+          stroke-width={string.gauge}
+        />
+      ))}
+    </g>
+  </svg>
+</strum-guitar>
+
+<script>
+  import './scripts/strum-guitar';
+</script>
+
+<style lang="scss">
+  @use './Guitar.styles' as *;
+</style>

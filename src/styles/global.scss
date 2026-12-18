@@ -1,0 +1,41 @@
+@use 'mixins' as *;
+@use 'tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--color-bone);
+  font: 1.0625rem/1.6 var(--font-sans);
+}
+
+html {
+  @include motion-allowed {
+    scroll-behavior: smooth;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

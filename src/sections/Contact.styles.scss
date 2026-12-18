@@ -1,0 +1,24 @@
+@use 'mixins' as *;
+
+.intro {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.email {
+  display: inline-block;
+  padding: 0.3em 0;
+  font-size: clamp(1.375rem, 6.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: underline 4px var(--color-accent);
+  text-underline-offset: 0.2em;
+
+  @include hover {
+    color: var(--color-accent);
+  }
+}
+
+.links {
+  margin-top: 2rem;
+}

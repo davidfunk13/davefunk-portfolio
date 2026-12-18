@@ -1,0 +1,32 @@
+---
+import { palette } from '@/config/design';
+import { NUT_Y } from './guitar.config';
+
+const clamps = [549, 594, 639];
+const NUT_HEIGHT = 40;
+const nutTop = NUT_Y - NUT_HEIGHT;
+const retainer = { x: 519, y: 494, width: 152, height: 16, screws: [552, 638] };
+---
+
+<rect {...retainer} rx="3" fill="#4b4845" stroke="#151414" stroke-width="2"></rect>
+{retainer.screws.map((x) => (
+  <circle cx={x} cy={retainer.y + retainer.height / 2} r="7" fill="url(#guitar-chrome)" />
+))}
+
+<rect x="525" y={nutTop - 2} width="138" height={NUT_HEIGHT + 4} rx="4" fill="#0f0e0e"></rect>
+{clamps.map((x) => (
+  <>
+    <rect
+      x={x - 20}
+      y={nutTop + 2}
+      width="40"
+      height={NUT_HEIGHT - 6}
+      rx="5"
+      fill="#3c3937"
+      stroke={palette.chrome}
+      stroke-width="2"
+    />
+    <circle cx={x} cy={nutTop + 19} r="11" fill="url(#guitar-chrome)" />
+    <circle cx={x} cy={nutTop + 19} r="5" fill={palette.bezel} />
+  </>
+))}

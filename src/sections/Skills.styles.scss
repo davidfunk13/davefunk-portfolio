@@ -1,0 +1,21 @@
+@use 'mixins' as *;
+
+$rig-gap: 1.5rem;
+
+.rig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: $rig-gap;
+  align-items: center;
+
+  @include below('tablet') {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.guitar {
+  @include below('tablet') {
+    width: min(72%, 260px);
+    margin-inline: auto;
+  }
+}

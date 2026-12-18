@@ -1,0 +1,37 @@
+@use 'rack-config';
+@use './rack' as *;
+
+.lamp {
+  margin-top: 3px;
+
+  @include indicator;
+
+  @include when-lit {
+    @include indicator-lit;
+  }
+
+  @each $level, $glow in rack-config.$lamp-by-level {
+    &[data-level='#{$level}'] {
+      --glow: #{$glow};
+    }
+  }
+}
+
+.key {
+  width: 26px;
+  height: 15px;
+  margin-block: 4px 2px;
+  border-radius: 2px;
+  background: linear-gradient(#3a3a3d, var(--color-bg));
+  box-shadow:
+    $outline,
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 2px 2px rgb(0 0 0 / 0.5);
+
+  :global([data-control]:active) & {
+    translate: 0 2px;
+    box-shadow:
+      $outline,
+      inset 0 2px 3px #000;
+  }
+}

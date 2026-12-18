@@ -1,0 +1,92 @@
+@use 'mixins' as *;
+
+$smallest-print: 0.6875rem;
+
+.shirt {
+  position: relative;
+  width: min(100%, $shirt-widest-column);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.fabric {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.6));
+}
+
+.cloth {
+  stroke: #3b3936;
+}
+
+.seam {
+  fill: none;
+  stroke: #100f0f;
+  stroke-width: 1.5;
+}
+
+.print {
+  position: absolute;
+  inset: 18% 26% auto;
+  font-size: 2.85cqw;
+  line-height: 1.35;
+  text-align: center;
+
+  @include below('phone') {
+    inset-inline: 24%;
+  }
+}
+
+.print :global(.shirt-logo) {
+  display: block;
+  width: 100%;
+}
+
+.tour {
+  margin: 0.5em 0 0;
+  font-size: max(0.75rem, 1.3em);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.years {
+  margin: 0 0 0.9em;
+  color: var(--color-accent);
+  font-size: max($smallest-print, 1em);
+  font-weight: 700;
+}
+
+.dates {
+  margin: 0;
+  padding: 0 0.6em;
+  font-size: max($smallest-print, 1.12em);
+  white-space: nowrap;
+  list-style: none;
+
+  @include below('phone') {
+    padding: 0;
+  }
+}
+
+.date {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45em 0;
+  font-weight: 700;
+  text-decoration: none;
+
+  @include coarse-pointer {
+    padding: 0.6em 0;
+  }
+
+  @include hover {
+    color: var(--color-accent);
+  }
+}
+
+.when {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}

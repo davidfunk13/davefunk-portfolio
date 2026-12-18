@@ -1,0 +1,29 @@
+---
+import logoSource from '@/assets/logo.svg?raw';
+import { roundPathCoordinates } from '@/components/round-path';
+import { logoSize, logoSymbolId } from '@/config/logo';
+
+const logoFile = 'src/assets/logo.svg';
+const viewBox = `0 0 ${logoSize.width} ${logoSize.height}`;
+const sourceViewBox = logoSource.match(/ viewBox="([^"]+)"/)?.[1];
+const sourcePath = logoSource.match(/ d="([^"]+)"/)?.[1];
+
+if (!sourcePath) throw new Error(`${logoFile} has no path data`);
+if (sourceViewBox !== viewBox) {
+  throw new Error(
+    `${logoFile} has viewBox "${sourceViewBox}" but logoSize in src/config/logo.ts expects "${viewBox}"`,
+  );
+}
+
+const path = roundPathCoordinates(sourcePath);
+---
+
+<svg class="logo-sprite" aria-hidden="true">
+  <symbol id={logoSymbolId} viewBox={viewBox}>
+    <path fill="currentColor" fill-rule="evenodd" d={path}></path>
+  </symbol>
+</svg>
+
+<style lang="scss">
+  @use './LogoSprite.styles' as *;
+</style>

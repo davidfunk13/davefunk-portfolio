@@ -1,0 +1,21 @@
+---
+import Section from '@/components/Section.astro';
+import { site } from '@/config/site';
+import { reviews } from '@/data/reviews';
+import ReviewCard from '@/features/reviews/ReviewCard.astro';
+---
+
+<Section id="reviews">
+  <div class="list">
+    {reviews.map((review) => (
+      <ReviewCard {...review} />
+    ))}
+  </div>
+  <p class="more">
+    Excerpts. <a href={site.links.linkedin}>Read the full recommendations on LinkedIn</a>
+  </p>
+</Section>
+
+<style lang="scss">
+  @use './Reviews.styles' as *;
+</style>

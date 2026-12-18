@@ -1,0 +1,30 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { sections, type SectionId } from '@/config/sections';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import About from '@/sections/About.astro';
+import Contact from '@/sections/Contact.astro';
+import Experience from '@/sections/Experience.astro';
+import Hero from '@/sections/Hero.astro';
+import Projects from '@/sections/Projects.astro';
+import Reviews from '@/sections/Reviews.astro';
+import Skills from '@/sections/Skills.astro';
+
+const sectionComponents: Record<SectionId, AstroComponentFactory> = {
+  skills: Skills,
+  about: About,
+  experience: Experience,
+  reviews: Reviews,
+  projects: Projects,
+  contact: Contact,
+};
+---
+
+<BaseLayout title={`${site.name} · ${site.role}`} description={site.description}>
+  <Hero />
+  {sections.map(({ id }) => {
+    const SectionComponent = sectionComponents[id];
+    return <SectionComponent />;
+  })}
+</BaseLayout>

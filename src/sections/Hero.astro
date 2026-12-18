@@ -1,0 +1,26 @@
+---
+import ButtonLink from '@/components/ButtonLink.astro';
+import ProfileLinks from '@/components/ProfileLinks.astro';
+import { site } from '@/config/site';
+import Amp from '@/features/amp/Amp.astro';
+---
+
+<section class="hero">
+  <Amp />
+  <h1 class="name">{site.name}</h1>
+  <p class="role">{site.role}</p>
+  <p class="meta">
+    {site.location} · {site.experience}
+  </p>
+  <p class="availability">{site.availability}</p>
+  <div class="links">
+    <ButtonLink href={`mailto:${site.email}`} variant="primary">
+      {site.email}
+    </ButtonLink>
+    <ProfileLinks />
+  </div>
+</section>
+
+<style lang="scss">
+  @use './Hero.styles' as *;
+</style>

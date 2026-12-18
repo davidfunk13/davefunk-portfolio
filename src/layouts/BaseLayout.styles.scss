@@ -1,0 +1,22 @@
+@use 'mixins' as *;
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: 0.5rem;
+  left: var(--page-gutter);
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:not(:focus) {
+    @include visually-hidden;
+  }
+}
+
+.main:focus {
+  outline: none;
+}

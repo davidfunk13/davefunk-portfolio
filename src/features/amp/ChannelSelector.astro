@@ -1,0 +1,23 @@
+---
+import { channels, initialChannel } from './amp.config';
+---
+
+<div class="channels" role="radiogroup" aria-label="Channel">
+  {channels.map(({ id, label }) => (
+    <button
+      type="button"
+      class="channel"
+      role="radio"
+      aria-checked={id === initialChannel ? 'true' : 'false'}
+      tabindex={id === initialChannel ? 0 : -1}
+      data-amp-channel={id}
+    >
+      <span class="label">{label}</span>
+      <span class="lamp" />
+    </button>
+  ))}
+</div>
+
+<style lang="scss">
+  @use './ChannelSelector.styles' as *;
+</style>

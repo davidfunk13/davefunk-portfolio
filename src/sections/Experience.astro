@@ -1,0 +1,23 @@
+---
+import Section from '@/components/Section.astro';
+import { jobs } from '@/data/jobs';
+import JobEntry from '@/features/experience/JobEntry.astro';
+import TourShirt from '@/features/experience/TourShirt.astro';
+---
+
+<Section id="experience">
+  <div class="layout">
+    <div class="shirt">
+      <TourShirt />
+    </div>
+    <div>
+      {jobs.map((job) => (
+        <JobEntry {...job} />
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style lang="scss">
+  @use './Experience.styles' as *;
+</style>

@@ -1,0 +1,29 @@
+---
+import { sections } from '@/config/sections';
+
+const links = sections.filter((section) => section.inNav);
+const homePath = '/';
+const pagePath = Astro.url.pathname === homePath ? '' : homePath;
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href={`${pagePath}#`} aria-label="davefunk.net, back to top">
+      <span class="lamp"></span>
+      <span class="brand-name">
+        davefunk<span class="tld">.net</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      {links.map(({ id, title }) => (
+        <a class="nav-link" href={`${pagePath}#${id}`}>
+          {title}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style lang="scss">
+  @use './SiteHeader.styles' as *;
+</style>

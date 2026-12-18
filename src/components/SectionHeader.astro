@@ -1,0 +1,23 @@
+---
+import DecodeText from '@/components/decode-text/DecodeText.astro';
+
+type Props = {
+  tag: 'h1' | 'h2';
+  headingId: string;
+  eyebrow: string;
+  title: string;
+};
+
+const { tag: Heading, headingId, eyebrow, title } = Astro.props;
+---
+
+<header class="header">
+  <p class="eyebrow">{eyebrow}</p>
+  <Heading class="title" id={headingId}>
+    <DecodeText>{title}</DecodeText>
+  </Heading>
+</header>
+
+<style lang="scss">
+  @use './SectionHeader.styles' as *;
+</style>

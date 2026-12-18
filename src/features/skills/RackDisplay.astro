@@ -1,0 +1,17 @@
+---
+import { twoDigits } from '@/lib/number';
+
+type Props = {
+  count: number;
+};
+
+const { count } = Astro.props;
+---
+
+<span class="display" aria-hidden="true" data-display>
+  {twoDigits(count)}
+</span>
+
+<style lang="scss">
+  @use './RackDisplay.styles' as *;
+</style>

@@ -1,0 +1,95 @@
+---
+import { palette } from '@/config/design';
+import { STRING_SHADE_COLOR } from './guitar.config';
+
+const shell = [
+  { color: '#7f9c9c', points: '0,0 38,0 26,34 0,28' },
+  { color: '#d8dccf', points: '38,0 70,0 62,22 26,34' },
+  { color: '#6f8796', points: '70,0 110,0 96,40 62,22' },
+  { color: '#a9c4b4', points: '0,28 26,34 40,66 0,74' },
+  { color: '#9c94a3', points: '26,34 62,22 72,58 40,66' },
+  { color: '#cfe0d6', points: '62,22 96,40 110,30 110,66 72,58' },
+  { color: '#5f7a80', points: '0,74 40,66 34,110 0,110' },
+  { color: '#9cb9a0', points: '40,66 72,58 84,110 34,110' },
+  { color: '#86a0ab', points: '72,58 110,66 110,110 84,110' },
+];
+---
+
+<defs>
+  <linearGradient
+    id="guitar-paint"
+    gradientUnits="userSpaceOnUse"
+    x1="150"
+    y1="1700"
+    x2="1050"
+    y2="3150"
+  >
+    <stop offset="0" stop-color="#ffffff"></stop>
+    <stop offset="0.5" stop-color="#f1efea"></stop>
+    <stop offset="1" stop-color="#cdc9c0"></stop>
+  </linearGradient>
+  <linearGradient id="guitar-gloss" x1="0" y1="0" x2="1" y2="0.25">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+    <stop offset="1" stop-color="#fff" stop-opacity="0.6"></stop>
+  </linearGradient>
+  <linearGradient id="guitar-rosewood" x1="0" x2="1">
+    <stop offset="0" stop-color="#21140f"></stop>
+    <stop offset="0.5" stop-color="#4a2f27"></stop>
+    <stop offset="1" stop-color="#2a1914"></stop>
+  </linearGradient>
+  <linearGradient
+    id="guitar-strings"
+    gradientUnits="userSpaceOnUse"
+    x1="0"
+    y1="2100"
+    x2="0"
+    y2="2260"
+  >
+    <stop offset="0" stop-color="#d6d1c6"></stop>
+    <stop offset="1" stop-color={STRING_SHADE_COLOR}></stop>
+  </linearGradient>
+  <radialGradient id="guitar-chrome" cx="0.36" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#f2f0ec"></stop>
+    <stop offset="0.22" stop-color={palette.chrome}></stop>
+    <stop offset="0.6" stop-color="#2d2b2a"></stop>
+    <stop offset="1" stop-color="#6d6963"></stop>
+  </radialGradient>
+  <linearGradient id="guitar-mirror" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4b4846"></stop>
+    <stop offset="0.16" stop-color="#1b1a1a"></stop>
+    <stop offset="0.54" stop-color="#100f0f"></stop>
+    <stop offset="0.57" stop-color="#d9d5cd"></stop>
+    <stop offset="0.82" stop-color="#9a958d"></stop>
+    <stop offset="0.9" stop-color="#33302e"></stop>
+    <stop offset="1" stop-color="#b9b4ab"></stop>
+  </linearGradient>
+  <linearGradient id="guitar-steel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4f2ee"></stop>
+    <stop offset="0.45" stop-color="#a8a39b"></stop>
+    <stop offset="0.6" stop-color="#6b6761"></stop>
+    <stop offset="1" stop-color="#cfcbc3"></stop>
+  </linearGradient>
+  <linearGradient id="guitar-post" x1="0" x2="1">
+    <stop offset="0" stop-color="#4a4743"></stop>
+    <stop offset="0.35" stop-color="#e8e5df"></stop>
+    <stop offset="0.6" stop-color={palette.chrome}></stop>
+    <stop offset="1" stop-color="#2d2b2a"></stop>
+  </linearGradient>
+  <linearGradient id="guitar-black" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a3837"></stop>
+    <stop offset="0.2" stop-color="#191818"></stop>
+    <stop offset="1" stop-color={palette.bezel}></stop>
+  </linearGradient>
+  <pattern
+    id="guitar-abalone"
+    width="110"
+    height="110"
+    patternUnits="userSpaceOnUse"
+    patternTransform="rotate(23) scale(0.55)"
+  >
+    <rect width="110" height="110" fill="#a9c4b4"></rect>
+    {shell.map(({ color, points }) => (
+      <polygon points={points} fill={color} />
+    ))}
+  </pattern>
+</defs>

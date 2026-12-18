@@ -1,0 +1,34 @@
+---
+import { palette } from '@/config/design';
+type Props = {
+  id: string;
+  outline: string;
+  bindingWidth: number;
+};
+
+const { id, outline, bindingWidth } = Astro.props;
+const clipId = `${id}-clip`;
+const contours = [9, 7, 5];
+---
+
+<clipPath id={clipId}>
+  <path d={outline}></path>
+</clipPath>
+<g clip-path={`url(#${clipId})`}>
+  <path d={outline} fill="url(#guitar-paint)"></path>
+  <slot />
+  <g fill="none" stroke-linejoin="round">
+    {contours.map((width) => (
+      <path
+        d={outline}
+        stroke="#5d574c"
+        stroke-opacity="0.07"
+        stroke-width={bindingWidth * width}
+      />
+    ))}
+    <path d={outline} stroke={palette.panelEdge} stroke-width={bindingWidth * 3.5}></path>
+    <path d={outline} stroke="url(#guitar-abalone)" stroke-width={bindingWidth * 2.9}></path>
+    <path d={outline} stroke={palette.panelEdge} stroke-width={bindingWidth * 0.9}></path>
+  </g>
+</g>
+<path d={outline} fill="none" stroke={palette.steel} stroke-width="3"></path>

@@ -1,0 +1,16 @@
+---
+type Props = {
+  href: string;
+  variant?: 'primary' | 'outline';
+};
+
+const { href, variant = 'outline' } = Astro.props;
+---
+
+<a class:list={['button', `button--${variant}`]} href={href}>
+  <slot />
+</a>
+
+<style lang="scss">
+  @use './ButtonLink.styles' as *;
+</style>

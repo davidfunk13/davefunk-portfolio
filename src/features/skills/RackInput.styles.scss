@@ -1,0 +1,35 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+@use './rack' as *;
+
+.input {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  padding-bottom: 3px;
+
+  @include below('phone') {
+    padding-bottom: 0;
+  }
+}
+
+.input-label {
+  @include panel-label;
+}
+
+.socket {
+  @include tap-target;
+
+  margin: -4px -8px -12px;
+}
+
+.jack {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #4a4947, #121212 60%);
+  box-shadow:
+    0 0 0 3px #b9b5a9,
+    0 0 0 4px #4d4a44,
+    0 3px 4px rgb(0 0 0 / 0.7);
+}

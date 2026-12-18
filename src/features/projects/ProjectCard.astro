@@ -1,0 +1,36 @@
+---
+import DotList from '@/components/DotList.astro';
+import type { Project } from '@/data/projects';
+import ChordChart from './ChordChart.astro';
+
+type Props = Project;
+
+const { name, summary, stack, chord, url } = Astro.props;
+---
+
+<article class:list={['card', { 'card--released': url }]}>
+  <ChordChart {...chord} />
+  <div>
+    <h3 class="name">
+      {url ? (
+        <a class="link" href={url}>
+          {name}
+        </a>
+      ) : (
+        name
+      )}
+    </h3>
+    {!url && <p class="status">In the studio, coming soon</p>}
+    <p class="summary">{summary}</p>
+    {stack.length > 0 && <DotList items={stack} />}
+  </div>
+  {url && (
+    <span class="arrow" aria-hidden="true">
+      →
+    </span>
+  )}
+</article>
+
+<style lang="scss">
+  @use './ProjectCard.styles' as *;
+</style>

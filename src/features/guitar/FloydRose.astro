@@ -1,0 +1,93 @@
+---
+import { palette } from '@/config/design';
+import { BRIDGE_Y, stringsLowToHigh } from './guitar.config';
+
+const studs = [
+  { x: 475, y: 2662 },
+  { x: 725, y: 2662 },
+];
+const ARM_SOCKET = { x: 722, y: 2734 };
+const ARM = `M${ARM_SOCKET.x} ${ARM_SOCKET.y}C738 2790 752 2850 764 2910L786 3024`;
+const SADDLE_WIDTH = 31;
+---
+
+<path
+  d="M443 2640H757V2782H716V2892Q716 2902 706 2902H478Q468 2902 468 2892V2782H443Z"
+  fill="#0b0a0a"
+  stroke="#aaa59b"
+  stroke-width="3"
+></path>
+
+<path
+  d="M451 2648H492L500 2656H692L700 2648H749V2760Q749 2771 738 2771H704V2836H479V2771H462Q451 2771 451 2760Z"
+  fill="url(#guitar-black)"
+  stroke={palette.chrome}
+  stroke-width="3"
+></path>
+
+{studs.map(({ x, y }) => (
+  <>
+    <circle cx={x} cy={y} r="13" fill="url(#guitar-chrome)" stroke="#1a1919" stroke-width="2" />
+    <circle cx={x} cy={y} r="5" fill={palette.bezel} />
+  </>
+))}
+
+{stringsLowToHigh.map(({ bridgeX, fineTunerY }) => (
+  <>
+    <g transform={`translate(${bridgeX} ${BRIDGE_Y})`}>
+      <rect
+        x={-SADDLE_WIDTH / 2}
+        y="-32"
+        width={SADDLE_WIDTH}
+        height="107"
+        rx="3"
+        fill="#34312f"
+        stroke="#858078"
+        stroke-width="2"
+      />
+      <path d="M-12 -6H12L9 22H-9Z" fill="#8f8b84" />
+      <circle cy="-20" r="6" fill="url(#guitar-chrome)" />
+      <rect
+        x="-8"
+        y="32"
+        width="16"
+        height="26"
+        rx="2"
+        fill={palette.bezel}
+        stroke="#6b675f"
+        stroke-width="2"
+      />
+      <rect x="-5" y="75" width="10" height="36" fill="#6b675f" />
+    </g>
+    <rect x={bridgeX - 4} y={fineTunerY} width="8" height="44" rx="3" fill={palette.steel} />
+    <circle
+      cx={bridgeX}
+      cy={fineTunerY}
+      r="15"
+      fill="url(#guitar-chrome)"
+      stroke={palette.bezel}
+      stroke-width="3"
+    />
+  </>
+))}
+
+<g fill="none" stroke-linecap="round">
+  <path
+    d={ARM}
+    stroke="#000"
+    stroke-opacity="0.22"
+    stroke-width="17"
+    transform="translate(-7 9)"
+  ></path>
+  <path d={ARM} stroke="#2b2927" stroke-width="17"></path>
+  <path d={ARM} stroke="#a39e94" stroke-width="5" transform="translate(-2 0)"></path>
+  <path d="M780 2992L788 3034" stroke="#121111" stroke-width="27"></path>
+</g>
+<circle
+  cx={ARM_SOCKET.x}
+  cy={ARM_SOCKET.y}
+  r="19"
+  fill="url(#guitar-chrome)"
+  stroke={palette.bezel}
+  stroke-width="3"
+></circle>

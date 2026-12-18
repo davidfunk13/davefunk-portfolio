@@ -1,0 +1,14 @@
+---
+const corners = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+---
+
+<div class="cabinet">
+  {corners.map((corner) => (
+    <span class:list={['corner', `corner--${corner}`]} aria-hidden="true" />
+  ))}
+  <slot />
+</div>
+
+<style lang="scss">
+  @use './Cabinet.styles' as *;
+</style>

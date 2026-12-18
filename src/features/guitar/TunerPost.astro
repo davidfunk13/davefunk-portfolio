@@ -1,0 +1,30 @@
+---
+type Props = {
+  x: number;
+  y: number;
+};
+
+const { x, y } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <circle cx="-2" cy="4" r="22" opacity="0.2"></circle>
+  <circle r="21" fill="url(#guitar-steel)" stroke="#4f4b46" stroke-width="2"></circle>
+  <path
+    d="M-15 0L-7.5 -13H7.5L15 0L7.5 13H-7.5Z"
+    fill="#8d8982"
+    stroke="#4f4b46"
+    stroke-width="2"
+  ></path>
+  <rect
+    x="-8"
+    y="-17"
+    width="16"
+    height="21"
+    rx="7"
+    fill="url(#guitar-post)"
+    stroke="#2b2927"
+    stroke-width="1.5"
+  ></rect>
+  <ellipse cy="-12" rx="5.5" ry="3.5" fill="#dedad2"></ellipse>
+</g>

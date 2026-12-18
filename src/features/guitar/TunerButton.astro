@@ -1,0 +1,31 @@
+---
+type Props = {
+  side: 'left' | 'right';
+  x: number;
+  y: number;
+};
+
+const { side, x, y } = Astro.props;
+const direction = side === 'left' ? 1 : -1;
+const stemRings = [4, 13];
+---
+
+<g transform={`translate(${x} ${y}) scale(${direction} 1)`}>
+  <rect x="-2" y="-6" width="50" height="12" fill="url(#guitar-mirror)"></rect>
+  {stemRings.map((ringX) => (
+    <rect x={ringX} y="-9" width="5" height="18" rx="2" fill="url(#guitar-mirror)" />
+  ))}
+  <path
+    d="M0 -19C0 -27 -5 -30 -13 -30C-32 -29 -43 -14 -43 2C-43 19 -32 31 -14 31C-5 31 0 27 0 19Z"
+    fill="url(#guitar-mirror)"
+    stroke="#7f7a72"
+    stroke-width="2"
+  ></path>
+  <path
+    d="M-36 -8C-33 -18 -25 -24 -12 -25"
+    fill="none"
+    stroke="#a8a39a"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  ></path>
+</g>

@@ -1,0 +1,85 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+
+$section-gap: 18px;
+$divider: 1px solid rgb(0 0 0 / 0.2);
+
+.panel {
+  @include metal-panel;
+
+  display: flex;
+  gap: $section-gap;
+  margin-top: 20px;
+  padding: 14px 20px;
+
+  :global(:focus-visible) {
+    border-radius: 6px;
+    outline-color: #7a3d00;
+  }
+
+  @include below('laptop') {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  @include below('phone') {
+    gap: 14px 8px;
+    padding: 12px;
+  }
+}
+
+.power {
+  display: flex;
+  gap: 10px;
+  padding-inline-start: $section-gap;
+  border-inline-start: $divider;
+
+  @include below('laptop') {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  @include below('phone') {
+    flex-grow: 1;
+    justify-content: space-around;
+    gap: 2px;
+  }
+}
+
+.knobs {
+  display: flex;
+  flex: 1;
+  justify-content: space-evenly;
+  padding-inline-start: $section-gap;
+  border-inline-start: $divider;
+
+  @include below('laptop') {
+    flex-basis: 100%;
+    padding: 14px 0 0;
+    border-inline-start: 0;
+    border-top: $divider;
+  }
+
+  @include below('phone') {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 12px;
+  }
+}
+
+.jewel {
+  @include jewel;
+
+  align-self: end;
+  margin: 0 0 8px 2px;
+
+  @include below('phone') {
+    width: 23px;
+    height: 23px;
+    margin-left: 0;
+  }
+
+  :global(guitar-amp:not([data-mode='off'])) & {
+    @include jewel-lit;
+  }
+}

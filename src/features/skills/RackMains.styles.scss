@@ -1,0 +1,60 @@
+@use 'gear' as *;
+@use 'mixins' as *;
+@use './rack' as *;
+
+$rocker-width: 20px;
+$rocker-height: 28px;
+$tap-overhang: ($tap-target - $rocker-width) * 0.5;
+
+.mains {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding-left: 8px;
+  border-left: 1px solid color-mix(in srgb, var(--print) 25%, transparent);
+
+  @include below('phone') {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.pilot {
+  @include indicator(6px);
+
+  @include when-powered {
+    @include indicator-lit;
+  }
+}
+
+.power {
+  @include tap-target;
+
+  margin-block: -3px;
+
+  @include below('phone') {
+    margin-inline: -$tap-overhang;
+  }
+
+  &::before {
+    content: '';
+
+    @include rocker($rocker-width, $rocker-height);
+  }
+
+  &[aria-checked='true']::before {
+    @include rocker-lit;
+  }
+}
+
+.mains-label {
+  @include panel-label;
+
+  @include below('phone') {
+    order: -1;
+  }
+}

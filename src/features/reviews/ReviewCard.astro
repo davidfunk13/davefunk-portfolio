@@ -1,0 +1,22 @@
+---
+import type { Review } from '@/data/reviews';
+
+type Props = Review;
+
+const { quote, author, title, relationship } = Astro.props;
+---
+
+<figure class="review">
+  <blockquote class="quote">
+    <p>{quote}</p>
+  </blockquote>
+  <figcaption class="source">
+    <span class="author">{author}</span>
+    <span>{title}</span>
+    <span>{relationship}</span>
+  </figcaption>
+</figure>
+
+<style lang="scss">
+  @use './ReviewCard.styles' as *;
+</style>

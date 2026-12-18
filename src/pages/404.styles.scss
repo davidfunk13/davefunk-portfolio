@@ -1,0 +1,12 @@
+@use 'mixins' as *;
+
+.not-found {
+  padding-block: 3.5rem;
+
+  @include page-container;
+}
+
+.message {
+  margin: 0 0 2rem;
+  font-size: 1.125rem;
+}

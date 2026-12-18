@@ -1,0 +1,78 @@
+@use 'mixins' as *;
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  font-family: var(--font-mono);
+
+  @include page-container;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 100%;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lamp {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-bone);
+  border-radius: 50%;
+  background: var(--color-lamp);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-lamp) 70%, transparent);
+}
+
+.brand-name {
+  @include below('phone') {
+    @include visually-hidden;
+  }
+}
+
+.tld {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  height: 100%;
+
+  @include below('phone') {
+    gap: clamp(0.75rem, 5vw - 0.25rem, 0.875rem);
+  }
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include hover {
+    color: var(--color-accent);
+  }
+
+  @include below('phone') {
+    font-size: clamp(0.6875rem, 5vw - 0.3125rem, 0.8125rem);
+    letter-spacing: -0.03em;
+  }
+}

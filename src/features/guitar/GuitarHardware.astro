@@ -1,0 +1,63 @@
+---
+import { palette } from '@/config/design';
+const pickups = [2181, 2486];
+const pickupScrews = [
+  [468, 16],
+  [723, 16],
+  [468, 134],
+  [723, 134],
+] as const;
+const knobs = [
+  { x: 807, y: 2617 },
+  { x: 883, y: 2728 },
+  { x: 956, y: 2832 },
+];
+---
+
+{pickups.map((y) => (
+  <g transform={`translate(0 ${y})`}>
+    <rect x="447" y="10" width="290" height="152" rx="10" opacity="0.28" />
+    <rect x="453" width="285" height="150" rx="9" fill="url(#guitar-black)" />
+    <rect
+      x="487"
+      y="18"
+      width="217"
+      height="114"
+      rx="9"
+      fill="#2a2929"
+      stroke="#454342"
+      stroke-width="2"
+    />
+    {pickupScrews.map(([cx, cy]) => (
+      <circle cx={cx} cy={cy} r="7" fill="url(#guitar-chrome)" />
+    ))}
+  </g>
+))}
+
+{knobs.map(({ x, y }) => (
+  <>
+    <circle cx={x - 5} cy={y + 9} r="37" opacity="0.28" />
+    <circle cx={x} cy={y} r="34" fill="url(#guitar-chrome)" stroke="#2b2927" stroke-width="3" />
+    <circle cx={x} cy={y} r="21" fill="#161515" />
+    <path
+      d={`M${x - 13} ${y - 8}Q${x} ${y - 22} ${x + 13} ${y - 8}`}
+      fill="none"
+      stroke="#b5b1a9"
+      stroke-width="4"
+    />
+  </>
+))}
+
+<g stroke-linecap="round" transform="translate(-4 28)">
+  <path d="M912 2544L952 2606" stroke="#22201f" stroke-width="12"></path>
+  <circle cx="894" cy="2518" r="12" fill="url(#guitar-chrome)"></circle>
+  <circle cx="968" cy="2631" r="12" fill="url(#guitar-chrome)"></circle>
+  <circle
+    cx="934"
+    cy="2576"
+    r="15"
+    fill="url(#guitar-black)"
+    stroke={palette.chrome}
+    stroke-width="3"
+  ></circle>
+</g>

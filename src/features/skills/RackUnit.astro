@@ -1,0 +1,35 @@
+---
+import RackInput from './RackInput.astro';
+import RackLegend from './RackLegend.astro';
+import RackMains from './RackMains.astro';
+import type { Finish } from './rack.config';
+
+type Props = {
+  title: string;
+  model: string;
+  finish: Finish;
+  hasInput?: boolean;
+};
+
+const { title, model, finish, hasInput = false } = Astro.props;
+---
+
+<article class="unit" data-unit data-finish={finish}>
+  <span class="ear" aria-hidden="true"></span>
+  <div class="plate">
+    <RackLegend title={title} model={model} />
+    <div class="deck">
+      {hasInput && <RackInput />}
+      <slot name="display" />
+      <ul class="controls" role="list" data-controls>
+        <slot />
+      </ul>
+      <RackMains title={title} />
+    </div>
+  </div>
+  <span class="ear" aria-hidden="true"></span>
+</article>
+
+<style lang="scss">
+  @use './RackUnit.styles' as *;
+</style>

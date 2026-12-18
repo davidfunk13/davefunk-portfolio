@@ -1,0 +1,28 @@
+---
+import DotList from '@/components/DotList.astro';
+import { jobPeriod, type Job } from '@/data/jobs';
+
+type Props = Job;
+
+const job = Astro.props;
+const { id, company, title, note, highlights, stack } = job;
+---
+
+<article class="job" id={id}>
+  <DotList items={[jobPeriod(job), ...(note ? [note] : [])]} />
+  <h3 class="heading">
+    <span class="title">{title}</span>
+    <span class="visually-hidden">,</span>
+    <span class="company">{company}</span>
+  </h3>
+  <ul class="highlights">
+    {highlights.map((highlight) => (
+      <li>{highlight}</li>
+    ))}
+  </ul>
+  {stack && <DotList items={stack} />}
+</article>
+
+<style lang="scss">
+  @use './JobEntry.styles' as *;
+</style>

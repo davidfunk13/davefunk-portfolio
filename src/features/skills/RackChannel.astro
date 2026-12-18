@@ -1,0 +1,17 @@
+---
+import type { Language } from '@/data/skills';
+import RackControl from './RackControl.astro';
+
+type Props = Language;
+
+const { name, level } = Astro.props;
+---
+
+<RackControl label={name} detail={level}>
+  <span class="lamp" data-level={level} aria-hidden="true"></span>
+  <span class="key" aria-hidden="true"></span>
+</RackControl>
+
+<style lang="scss">
+  @use './RackChannel.styles' as *;
+</style>
