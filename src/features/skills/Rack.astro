@@ -29,12 +29,8 @@ const GUITAR_INPUT: SkillGroup['effect'] = 'Distortion';
           finish={finishByEffect[effect]}
           hasInput={effect === GUITAR_INPUT}
         >
-          {skills.map((skill, position) =>
-            effect === SWITCHED ? (
-              <RackSwitch label={skill} />
-            ) : (
-              <RackKnob label={skill} position={position} />
-            ),
+          {skills.map((skill) =>
+            effect === SWITCHED ? <RackSwitch label={skill} /> : <RackKnob label={skill} />,
           )}
         </RackUnit>
       ))}

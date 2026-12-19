@@ -1,17 +1,15 @@
 ---
 import RackControl from './RackControl.astro';
-import { restingTurns } from './rack.config';
 
 type Props = {
   label: string;
-  position: number;
 };
 
-const { label, position } = Astro.props;
+const { label } = Astro.props;
 ---
 
 <RackControl label={label}>
-  <span class="well" data-resting-turn={position % restingTurns.length} aria-hidden="true">
+  <span class="well" aria-hidden="true">
     <span class="knob"></span>
   </span>
 </RackControl>

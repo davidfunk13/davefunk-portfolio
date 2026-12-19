@@ -43,7 +43,6 @@ export const rackColors = {
   surge: SURGE_GLOW,
 } as const;
 
-export const restingTurns = [62, 18, 96, 44, 118] as const;
 export const knobTickCount = 10;
 
 export const surgeGlowRgb: Rgb = hexToRgb(SURGE_GLOW);

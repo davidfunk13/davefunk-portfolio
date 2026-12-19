@@ -5,6 +5,7 @@
 
 $tick: 3deg;
 $chrome-light: #fbfaf6;
+$fully-up: design.$knob-sweep-start + design.$knob-sweep-degrees;
 
 .well {
   position: relative;
@@ -14,12 +15,6 @@ $chrome-light: #fbfaf6;
   height: 42px;
   border-radius: 50%;
   background: radial-gradient(circle, #000 52%, #17171a 54% 66%, transparent 67%);
-
-  @each $position, $turn in rack-config.$resting-turns {
-    &[data-resting-turn='#{$position}'] {
-      --turn: #{$turn};
-    }
-  }
 
   &::before {
     position: absolute;
@@ -66,7 +61,7 @@ $chrome-light: #fbfaf6;
   box-shadow:
     $outline,
     0 3px 4px rgb(0 0 0 / 0.75);
-  rotate: var(--turn);
+  rotate: $fully-up;
 
   @include motion-allowed {
     transition: rotate 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
