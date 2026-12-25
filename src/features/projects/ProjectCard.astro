@@ -5,10 +5,10 @@ import ChordChart from './ChordChart.astro';
 
 type Props = Project;
 
-const { name, summary, stack, chord, url } = Astro.props;
+const { name, summary, stack, chord, url, isComingSoon } = Astro.props;
 ---
 
-<article class:list={['card', { 'card--released': url }]}>
+<article class:list={['card', { 'card--released': url && !isComingSoon }]}>
   <ChordChart {...chord} />
   <div>
     <h3 class="name">
@@ -20,7 +20,7 @@ const { name, summary, stack, chord, url } = Astro.props;
         name
       )}
     </h3>
-    {!url && <p class="status">In the studio, coming soon</p>}
+    {isComingSoon && <p class="status">In the studio, coming soon</p>}
     <p class="summary">{summary}</p>
     {stack.length > 0 && <DotList items={stack} />}
   </div>
